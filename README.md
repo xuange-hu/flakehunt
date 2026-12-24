@@ -10,10 +10,26 @@ Flakiness requires evidence of both a pass and a fail across runs. / Wasted seco
 
 ```bash
 cd flakehunt
-python -m pip install -e .
+python -m pip install "flakehunt @ git+https://github.com/xuange-hu/flakehunt@v1"
 python -m flakehunt --runs config/runs
 python -m flakehunt --runs config/runs --format json
 python -m flakehunt --runs config/runs --quarantine config/quarantine.json
+```
+
+第一条命令输出：
+
+```text
+flakehunt report
+  runs        : 2
+  tests       : 1
+  findings    : 2
+  wasted      : 3.000s
+  [high    ] FH001 run-0.xml flaky test
+             evidence: run-0.xml t.demo.test_a statuses=pass,fail max_time=3.000s
+  [high    ] FH004 t.demo.test_a high failure rate
+             evidence: t.demo.test_a statuses=pass,fail max_time=3.000s
+  quarantine  : t.demo.test_a
+  note: two runs are the minimum signal; more runs reduce false positives
 ```
 
 ## 输出
