@@ -1,5 +1,8 @@
 # flakehunt
 
+
+[![ci](https://github.com/xuange-hu/flakehunt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/flakehunt/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/flakehunt/releases/tag/v1)
+
 Flaky test quarantine and CI cost governor。零依赖 Python 3.10+，text/json 双出口共用同一份 Report，任何结论都带证据行。
 
 ## 为什么存在
